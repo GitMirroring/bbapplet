@@ -18,6 +18,7 @@ class BuildbotApplet(QtGui.QWidget):
 
     self.okIcon = QtGui.QIcon(":pixmaps/ok.png")
     self.failedIcon = QtGui.QIcon(":pixmaps/no.png")
+    self.buildingIcon = QtGui.QIcon(":pixmaps/building.png")
     
     self.trayIcon = QtGui.QSystemTrayIcon()
     self.trayIcon.setIcon(self.okIcon)
@@ -42,17 +43,24 @@ class BuildbotApplet(QtGui.QWidget):
   def setToolTip(self):
     toolTip = """<table style='cellspacing:100px'><tr style='font-weight:bold'>
                  <td>Name</td><td>Status</td><td>Last Build</td></tr><tbody>"""
+    oneFailed = 0
+    oneBuilding = 0
     for builder in self.client.listener.builders:
       toolTip += "<tr><td>" + builder["Name"] + "</td>"
       toolTip += "<td>" + builder["State"] + "</td>"
-
       res = builder["LastResult"] 
-      if res == 0:
-        self.trayIcon.setIcon(self.okIcon)
-      else:
-        self.trayIcon.setIcon(self.failedIcon)
-        
+      if res != 0:
+        oneFailed = 1
+      if builder["State"] == "building":
+        oneBuilding = 1
       toolTip += "<td style='background-color:%s'>%s</td></tr>" % (self.stateList[res]["Color"], self.stateList[res]["State"])
+
+    if oneBuilding:
+      self.trayIcon.setIcon(self.buildingIcon)
+    elif oneFailed:
+      self.trayIcon.setIcon(self.failedIcon)
+    else:
+      self.trayIcon.setIcon(self.okIcon)
 
     toolTip += "</tbody></table>"
     self.trayIcon.setToolTip(toolTip)

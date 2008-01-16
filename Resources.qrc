@@ -3,5 +3,6 @@
         <file>pixmaps/ok.png</file>
         <file>pixmaps/exit.png</file>
         <file>pixmaps/no.png</file>
+        <file>pixmaps/building.png</file>
     </qresource>
 </RCC>
