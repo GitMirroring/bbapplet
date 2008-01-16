@@ -2,5 +2,6 @@
     <qresource prefix="/" >
         <file>pixmaps/ok.png</file>
         <file>pixmaps/exit.png</file>
+        <file>pixmaps/no.png</file>
     </qresource>
 </RCC>
