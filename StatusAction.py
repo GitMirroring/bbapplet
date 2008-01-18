@@ -23,9 +23,6 @@ class StatusAction(pb.Referenceable):
     self.events = events
     self.builders = list()
 
-  def setUpdateCallback(self, callback):
-    self.update = callback
-
   def connected(self, remote):
     print "connected"
     self.remote = remote
@@ -37,6 +34,9 @@ class StatusAction(pb.Referenceable):
 
   def remote_builderRemoved(self, buildername):
     print "builderRemoved", buildername
+    for build in self.builders:
+      if build["Name"] == buildername:
+        self.builders.remove(build)
 
   def remote_builderChangedState(self, buildername, state, eta):
     print "builderChangedState", buildername, state, eta

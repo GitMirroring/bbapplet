@@ -28,7 +28,6 @@ class BuildbotApplet(QtGui.QWidget):
   def __init__(self):
     QtGui.QWidget.__init__(self)
     self.client = Client.Client("buildbot:9881")
-    self.client.listener.setUpdateCallback(self.update)
     self.client.start()
     if not QtGui.QSystemTrayIcon.isSystemTrayAvailable():
       print "Non system tray available"
@@ -72,6 +71,9 @@ class BuildbotApplet(QtGui.QWidget):
       if builder["State"] == "building":
         oneBuilding = 1
       toolTip += "<td style='background-color:%s'>%s</td></tr>" % (self.stateList[res]["Color"], self.stateList[res]["State"])
+    
+    toolTip += "</tbody></table>"
+    self.trayIcon.setToolTip(toolTip)
 
     if oneBuilding:
       self.trayIcon.setIcon(self.buildingIcon)
@@ -79,10 +81,6 @@ class BuildbotApplet(QtGui.QWidget):
       self.trayIcon.setIcon(self.failedIcon)
     else:
       self.trayIcon.setIcon(self.okIcon)
-
-    toolTip += "</tbody></table>"
-    self.trayIcon.setToolTip(toolTip)
-    
 
   def quit(self):
     self.client.stop()
