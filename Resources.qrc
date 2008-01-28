@@ -4,5 +4,6 @@
         <file>pixmaps/exit.png</file>
         <file>pixmaps/no.png</file>
         <file>pixmaps/building.png</file>
+        <file>pixmaps/configure.png</file>
     </qresource>
 </RCC>

@@ -21,6 +21,7 @@ import sys
 from PyQt4 import QtCore, QtGui
 
 # local imports
+import ConfigDialog
 import Client
 import Resources
 
@@ -41,7 +42,8 @@ class BuildbotApplet(QtGui.QWidget):
     self.trayIcon.setIcon(self.okIcon)
     
     self.menu = QtGui.QMenu()
-    quitAction = self.menu.addAction(QtGui.QIcon(":pixmaps/exit.png"), "Quit", self.quit)
+    self.menu.addAction(QtGui.QIcon(":pixmaps/configure.png"), "Configure", self.showConfig)
+    self.menu.addAction(QtGui.QIcon(":pixmaps/exit.png"), "Quit", self.quit)
     QtCore.QObject.connect(self.trayIcon, QtCore.SIGNAL("activated(QSystemTrayIcon::ActivationReason)"),
                            self.showMenu)
     self.trayIcon.setContextMenu(self.menu)
@@ -56,6 +58,10 @@ class BuildbotApplet(QtGui.QWidget):
   def showMenu(self, reason):
     if reason == QtGui.QSystemTrayIcon.Context:
       self.menu.show()
+
+  def showConfig(self):
+    dlg = ConfigDialog.ConfigDialog(self)
+    dlg.show()
 
   def setToolTip(self):
     toolTip = """<table style='cellspacing:100px'><tr style='font-weight:bold'>
