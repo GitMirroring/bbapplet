@@ -19,18 +19,21 @@ import sys
 from PyQt4 import QtCore, QtGui
 
 # local imports
-import ConfigDialog
+import Config
 import Client
 import Resources
 
 class BuildbotApplet(QtGui.QWidget):
   def __init__(self):
     QtGui.QWidget.__init__(self)
-    self.client = Client.Client("buildbot:9881")
-    self.client.start()
     if not QtGui.QSystemTrayIcon.isSystemTrayAvailable():
       print "Non system tray available"
       sys.exit(1)
+    
+    self.config = Config.Config(self)
+
+    self.client = Client.Client(self.config.config['Server'], self.config.config['Port'])
+    self.client.start()
 
     self.okIcon = QtGui.QIcon(":pixmaps/ok.png")
     self.failedIcon = QtGui.QIcon(":pixmaps/no.png")
@@ -40,7 +43,7 @@ class BuildbotApplet(QtGui.QWidget):
     self.trayIcon.setIcon(self.okIcon)
     
     self.menu = QtGui.QMenu()
-    self.menu.addAction(QtGui.QIcon(":pixmaps/configure.png"), "Configure", self.showConfig)
+    self.menu.addAction(QtGui.QIcon(":pixmaps/configure.png"), "Configure", self.config.showDlg)
     self.menu.addAction(QtGui.QIcon(":pixmaps/exit.png"), "Quit", self.quit)
     QtCore.QObject.connect(self.trayIcon, QtCore.SIGNAL("activated(QSystemTrayIcon::ActivationReason)"),
                            self.showMenu)
@@ -57,9 +60,6 @@ class BuildbotApplet(QtGui.QWidget):
     if reason == QtGui.QSystemTrayIcon.Context:
       self.menu.show()
 
-  def showConfig(self):
-    dlg = ConfigDialog.ConfigDialog(self)
-    dlg.show()
 
   def setToolTip(self):
     toolTip = """<table style='cellspacing:100px'><tr style='font-weight:bold'>

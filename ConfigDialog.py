@@ -21,3 +21,13 @@ class ConfigDialog(QtGui.QDialog, Ui_ConfigDialog):
   def __init__(self, parent):
     QtGui.QDialog.__init__(self, parent)
     self.setupUi(self)
+
+  def accept(self):
+    if self.serverEdit.text().isEmpty() or \
+       self.userEdit.text().isEmpty() or \
+       self.passEdit.text().isEmpty():
+      QtGui.QMessageBox.critical(self, 'Error...', 'Please fill out all entries')
+    else:
+      QtGui.QDialog.accept(self)
+
+

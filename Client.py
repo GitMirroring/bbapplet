@@ -14,8 +14,6 @@
 # Copyright (C) 2008 Falco Hirschenberger <hirsch@bigfoot.de>
 ###############################################################################
 
-import re
-
 from threading import Thread
 from twisted.spread import pb
 from twisted.cred import credentials, error
@@ -25,9 +23,10 @@ from twisted.internet import reactor
 import StatusAction
 
 class Client(Thread):
-  def __init__(self, master, events="builds"):
+  def __init__(self, server, port, events="builds"):
     Thread.__init__(self)
-    self.master = master
+    self.server = server
+    self.port = port
     self.listener = StatusAction.StatusAction(events)
     
   def run(self):
@@ -35,17 +34,10 @@ class Client(Thread):
     reactor.run(installSignalHandlers=0)
 
   def startConnecting(self):
-    try:
-      host, port = re.search(r'(.+):(\d+)', self.master).groups()
-      port = int(port)
-    except:
-      print "unparseable master location '%s'" % self.master
-      print " expecting something more like localhost:8007"
-      raise
     cf = pb.PBClientFactory()
     creds = credentials.UsernamePassword("user", "passwd")
     d = cf.login(creds)
-    reactor.connectTCP(host, port, cf)
+    reactor.connectTCP(self.server, self.port, cf)
     d.addCallbacks(self.connected, self.not_connected)
     return d
 

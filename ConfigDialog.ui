@@ -5,15 +5,15 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>400</width>
-    <height>130</height>
+    <width>411</width>
+    <height>177</height>
    </rect>
   </property>
   <property name="windowTitle" >
    <string>Dialog</string>
   </property>
-  <layout class="QGridLayout" >
-   <item row="0" column="0" >
+  <layout class="QVBoxLayout" >
+   <item>
     <layout class="QHBoxLayout" >
      <item>
       <widget class="QLabel" name="label" >
@@ -23,7 +23,7 @@
       </widget>
      </item>
      <item>
-      <widget class="QLineEdit" name="lineEdit" />
+      <widget class="QLineEdit" name="serverEdit" />
      </item>
      <item>
       <widget class="QLabel" name="label_2" >
@@ -33,18 +33,52 @@
       </widget>
      </item>
      <item>
-      <widget class="QSpinBox" name="spinBox" />
+      <widget class="QSpinBox" name="portSpinBox" >
+       <property name="minimum" >
+        <number>1</number>
+       </property>
+       <property name="maximum" >
+        <number>65500</number>
+       </property>
+       <property name="value" >
+        <number>9881</number>
+       </property>
+      </widget>
      </item>
     </layout>
    </item>
-   <item row="1" column="0" >
-    <widget class="QCheckBox" name="checkBox" >
+   <item>
+    <layout class="QHBoxLayout" >
+     <item>
+      <widget class="QLabel" name="label_3" >
+       <property name="text" >
+        <string>Username:</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="userEdit" />
+     </item>
+     <item>
+      <widget class="QLabel" name="label_4" >
+       <property name="text" >
+        <string>Password:</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="passEdit" />
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="showFailBox" >
      <property name="text" >
       <string>Popup on build failure</string>
      </property>
     </widget>
    </item>
-   <item row="2" column="0" >
+   <item>
     <widget class="QDialogButtonBox" name="buttonBox" >
      <property name="orientation" >
       <enum>Qt::Horizontal</enum>
